@@ -1,0 +1,18 @@
+[project]
+name = "legacie"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "djlint>=1.42.2",
+]
+
+[tool.djlint]
+# Set the profile to jinja since you're using Jinja2, not Django
+profile = "jinja"
+
+# Ignore specific rule IDs:
+# D018: "Internal links should use the {% url ... %} pattern" (Django specific rule)
+# H020: "Empty tag pair found"
+ignore = "J018,D018,H020,H021,H023"

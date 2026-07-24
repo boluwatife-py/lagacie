@@ -1,0 +1,223 @@
+{% extends "base.html" %} {% set active_page = 'contact' %} {% block title
+%}Contact Us | Legacie Oilfield Services Limited{% endblock %} {% block
+meta_description %}Talk to Legacie Oilfield Services Limited about your next
+drilling, well intervention, EPC, or offshore operations &amp; maintenance
+requirement. Based in Rukpokwu, Rivers State, Nigeria.{% endblock %} {% block
+head_extra %}
+<link rel="stylesheet" href="{{ site.base_url }}/static/css/contact.css" />
+{% endblock %} {% block content %}
+
+<!-- ============ PAGE HEADER ============ -->
+<section class="page-header">
+  <div class="container">
+    <div class="breadcrumb"><a href="/">Home</a> / Contact</div>
+    <h1>Let's put an integrated field-services team to work.</h1>
+    <p>
+      Tell us about your intervention, drilling, EPC, or offshore O&amp;M
+      requirement and a member of our team will get back to you.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CONTACT GRID ============ -->
+<section class="section-padding">
+  <div class="container contact-grid">
+    <!-- ============ INFO COLUMN ============ -->
+    <div class="contact-info-col">
+      <div class="eyebrow">Get In Touch</div>
+      <h2 style="font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 22px">
+        Reach the Legacie team directly
+      </h2>
+
+      <div class="contact-info-list">
+        <div class="contact-info-card">
+          <div class="cic-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.362 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"
+              />
+            </svg>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+2347065832369">0706 583 2369</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="cic-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M4 4h16v16H4z" style="display: none" />
+              <path
+                d="M22 6c0-1.1-.9-2-2-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6z"
+              />
+              <path d="m22 6-10 7L2 6" />
+            </svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:Info@legacieosl.com">Info@legacieosl.com</a>
+          </div>
+        </div>
+
+        <div class="contact-info-card">
+          <div class="cic-icon">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
+              />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <div>
+            <h4>Office</h4>
+            <p>Plot 8 Masters Avenue, Rukpokwu, Rivers State</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-hours">
+        <h4>Field &amp; Office Support</h4>
+        <div class="row">
+          <span>Office Hours</span>
+          <span>Mon &ndash; Fri, 8am &ndash; 5pm</span>
+        </div>
+        <div class="row">
+          <span>Field Support</span>
+          <span>24/7 Onshore &amp; Offshore</span>
+        </div>
+        <div class="row">
+          <span>Response Time</span>
+          <span>Within 1 business day</span>
+        </div>
+      </div>
+
+      <!--
+        Map embed placeholder — drop in a Google Maps "share > embed a map"
+        src for Plot 8 Masters Avenue, Rukpokwu, Rivers State.
+      -->
+      <div class="contact-map">
+        <iframe
+          src="https://maps.google.com/maps?q=Rukpokwu%2C%20Rivers%20State%2C%20Nigeria&t=&z=13&ie=UTF8&iwloc=&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Legacie Oilfield Services Limited location"
+        ></iframe>
+      </div>
+    </div>
+
+    <!-- ============ FORM COLUMN ============ -->
+    <div class="contact-form-card">
+      <h3>Request a Quote</h3>
+      <p>
+        Fill in the details below and our team will follow up to scope your
+        requirement.
+      </p>
+
+      <!--
+        FORM SUBMISSION — posts directly to Formspree (no backend needed).
+        1. Create a form at https://formspree.io and grab your form ID.
+        2. Replace YOUR_FORM_ID below with that ID.
+        3. Optional: add a hidden <input type="hidden" name="_next" value="{{ site.base_url }}/thank-you">
+           to redirect to a custom thank-you page instead of Formspree's default.
+        Swap the action URL for Getform / Web3Forms / any other form backend
+        the same way — the field names below can stay as-is.
+      -->
+      <form
+        action="https://formspree.io/f/mbdnzeyn"
+        method="post"
+        class="contact-form"
+      >
+        <input type="hidden" name="_subject" value="New enquiry — Legacie Oilfield Services website" />
+        <input type="hidden" name="_next" value="{{ site.base_url }}/thank-you" />
+
+        <!-- honeypot: bots tend to fill every field, humans never see this one -->
+        <div class="form-field hp" aria-hidden="true">
+          <label for="company_website">Do not fill this in</label>
+          <input
+            type="text"
+            id="company_website"
+            name="_gotcha"
+            tabindex="-1"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="name">Full Name <span class="req">*</span></label>
+            <input type="text" id="name" name="name" required autocomplete="name" />
+          </div>
+          <div class="form-field">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" autocomplete="organization" />
+          </div>
+          <div class="form-field">
+            <label for="email">Email <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" />
+          </div>
+          <div class="form-field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" />
+          </div>
+          <div class="form-field full">
+            <label for="service">Service of Interest</label>
+            <select id="service" name="service">
+              <option value="">Select a service&hellip;</option>
+              <option>Drilling &amp; Production Services</option>
+              <option>Well Intervention: Coil Tubing, E-Coil &amp; Wireline</option>
+              <option>Surface Well Testing &amp; Wellhead Maintenance</option>
+              <option>Well Completions, Slickline &amp; Cementing</option>
+              <option>EPC Services</option>
+              <option>Offshore Operations &amp; Maintenance</option>
+              <option>Other / Not Sure</option>
+            </select>
+          </div>
+          <div class="form-field full">
+            <label for="message">Message <span class="req">*</span></label>
+            <textarea
+              id="message"
+              name="message"
+              required
+              placeholder="Tell us about the well, asset, or facility, and what you need support with."
+            ></textarea>
+          </div>
+        </div>
+
+        <p class="form-consent">
+          By submitting this form you agree to be contacted by Legacie
+          Oilfield Services Limited regarding your enquiry.
+        </p>
+
+        <button type="submit" class="btn btn-flame">
+          Send Enquiry <span class="btn-arrow">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

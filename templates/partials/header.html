@@ -1,0 +1,67 @@
+<!-- ============ TOP UTILITY STRIP ============ -->
+<div class="top-strip">
+  <div class="container">
+    <div class="ts-links">
+      <a href="tel:+2347065832369"><span>Tel</span>0706 583 2369</a>
+      <a href="mailto:Info@legacieosl.com"><span>Mail</span>Info@legacieosl.com</a>
+    </div>
+    <div class="ts-links">
+      <a href="contact.html">Request a Callback →</a>
+    </div>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container nav-row">
+    <a href="/" class="brand">
+      <img src="{{ site.base_url }}/static/img/logo-crop.jpg"
+           alt="Legacie Oilfield Services Limited logo" />
+    </a>
+    <nav class="main-nav">
+      <ul>
+        <li>
+          <a href="/" class="{{ 'active' if active_page == 'home' }}">Home</a>
+        </li>
+        <li>
+          <a href="/about/" class="{{ 'active' if active_page == 'about' }}">About Us</a>
+        </li>
+        <li class="has-dropdown">
+          <a href="/services" class="{{ 'active' if active_page == 'services' }}">Services</a>
+          <div class="dropdown">
+            <a href="/services/#drilling-production">Drilling, Production &amp; Well Intervention<small>Coil tubing, E-Coil, wireline, cementing</small></a>
+            <a href="/services/#well-intervention">Well Testing, Completions &amp; Slickline<small>Wellhead maintenance, P&amp;T gauges, cleanouts</small></a>
+            <a href="/services/#epc">EPC Services<small>Engineering, procurement &amp; construction</small></a>
+            <a href="/services/#offshore">Offshore Operations &amp; Maintenance<small>FPSO, FSO &amp; MOPU management</small></a>
+            <a href="/services">View All Services<small>Full capability overview</small></a>
+          </div>
+        </li>
+        <li>
+          <a href="/hse" class="{{ 'active' if active_page == 'hse' }}">HSE</a>
+        </li>
+        <li>
+          <a href="/contact"
+             class="{{ 'active' if active_page == 'contact' }}">Contact</a>
+        </li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="/contact" class="nav-cta">Get a Quote</a>
+      <a href="{{ site.base_url }}/public/Legacie-Company-Profile.pdf"
+         class="nav-download"
+         download
+         aria-label="Download Company Profile PDF"
+         title="Download Company Profile">
+        <svg viewBox="0 0 24 24"
+             fill="none"
+             stroke="currentColor"
+             stroke-width="1.8">
+          <path d="M12 3v12m0 0 4.5-4.5M12 15 7.5 10.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M4 17.5V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span class="nav-download-label">Profile</span>
+      </a>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span>
+      </button>
+    </div>
+  </div>
+</header>

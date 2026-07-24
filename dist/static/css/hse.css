@@ -1,0 +1,224 @@
+/* ==========================================================================
+   HSE PAGE — page-specific components
+   Loaded only on /hse via {% block head_extra %}
+   ========================================================================== */
+
+/* ---------- POLICY STRIP ---------- */
+.hse-policy-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 60px;
+  align-items: center;
+}
+.hse-policy-pillars {
+  display: grid;
+  gap: 16px;
+}
+.hse-policy-pillar {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hse-policy-pillar:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.hse-policy-pillar .letter {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+  background: var(--navy-900);
+  border-radius: var(--radius-sm);
+}
+.hse-policy-pillar:nth-child(1) .letter {
+  background: var(--flame-600);
+}
+.hse-policy-pillar h4 {
+  font-size: 1rem;
+  margin-bottom: 4px;
+}
+.hse-policy-pillar p {
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* ---------- MANAGEMENT SYSTEM CARDS ---------- */
+.hse-mgmt-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+}
+.hse-mgmt-card {
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-top: 3px solid var(--flame-600);
+  box-shadow: var(--shadow-sm);
+  padding: 28px 24px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hse-mgmt-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+.hse-mgmt-card .midx {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  letter-spacing: 0.06em;
+  color: var(--flame-600);
+  margin-bottom: 14px;
+  display: block;
+}
+.hse-mgmt-card h4 {
+  font-size: 1.02rem;
+  margin-bottom: 8px;
+}
+.hse-mgmt-card p {
+  font-size: 0.92rem;
+  margin: 0;
+}
+
+/* ---------- SAFETY-BY-DESIGN (engineering commitments) ---------- */
+.hse-design-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+.hse-design-card {
+  display: flex;
+  gap: 18px;
+  background: var(--paper);
+  border-left: 3px solid var(--flame-500);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 24px 26px;
+}
+.hse-design-card .dtag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--flame-600);
+  display: block;
+  margin-bottom: 8px;
+}
+.hse-design-card h4 {
+  font-size: 1rem;
+  margin-bottom: 8px;
+}
+.hse-design-card p {
+  font-size: 0.92rem;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+/* ---------- COMMITMENT CHECKLIST ---------- */
+.hse-commit-list {
+  display: grid;
+  gap: 22px;
+}
+.hse-commit-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+.hse-commit-row .check {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--flame-600);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+.hse-commit-row strong {
+  display: block;
+  color: var(--navy-900);
+  margin-bottom: 3px;
+}
+.hse-commit-row p {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- STATS BAND ---------- */
+.hse-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.hse-stat {
+  text-align: center;
+  padding: 0 20px;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+.hse-stat:first-child {
+  border-left: none;
+}
+.hse-stat .num {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  color: var(--flame-400);
+  margin-bottom: 6px;
+}
+.hse-stat .lbl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: #c3cbdc;
+  text-transform: uppercase;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .hse-policy-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hse-mgmt-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hse-design-grid {
+    grid-template-columns: 1fr;
+  }
+  .hse-stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 28px;
+  }
+  .hse-stat:nth-child(2n) {
+    border-left: 1px solid rgba(255, 255, 255, 0.12);
+  }
+  .hse-stat:nth-child(2n + 1) {
+    border-left: none;
+  }
+}
+@media (max-width: 640px) {
+  .hse-mgmt-grid {
+    grid-template-columns: 1fr;
+  }
+  .hse-stats-grid {
+    grid-template-columns: 1fr;
+  }
+  .hse-stat {
+    border-left: none !important;
+    padding: 0;
+  }
+  .hse-policy-pillar {
+    padding: 18px 20px;
+  }
+}

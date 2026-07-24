@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block title %}Page Not Found | Legacie Oilfield Services Limited{% endblock %}
+{% block meta_description %}The page you are looking for does not exist or has been moved.{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="container">
+    <div class="error-card">
+      <div class="error-code">404</div>
+      <div class="eyebrow" style="justify-content: center;">Page Not Found</div>
+      <h1>Wellbore Off Course</h1>
+      <p>
+        The page or resource you requested could not be located. It may have been moved, renamed, or is temporarily unavailable.
+      </p>
+      <div class="error-actions">
+        <a href="/" class="btn btn-flame">
+          Return to Home <span class="btn-arrow">→</span>
+        </a>
+        <a href="/services" class="btn btn-ghost-navy">Explore Services</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

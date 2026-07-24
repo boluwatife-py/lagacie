@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}{{ site.name }} | Integrated Oilfield &amp; EPC Solutions{% endblock %}</title>
+    <meta name="description"
+          content="{% block meta_description %}Legacie Oilfield Services Limited delivers integrated drilling, well intervention, EPC, and offshore operations &amp; maintenance solutions across Nigeria's upstream and midstream oil and gas sector.{% endblock %}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="{{ site.base_url }}/static/css/style.css" />
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap"
+          rel="stylesheet" />
+    {% block head_extra %}{% endblock %}
+  </head>
+  <body>
+    {% include "partials/header.html" %}
+    {% block content %}{% endblock %}
+    {% include "partials/footer.html" %}
+    {% include "partials/quick-contact.html" %}
+  </body>
+</html>
