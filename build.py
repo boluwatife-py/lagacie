@@ -45,7 +45,7 @@ DIST_DIR = ROOT / "dist"
 # Anything you want available in every template as `{{ site.xxx }}`
 SITE = {
     "name": "My Site",
-    "base_url": "",  # e.g. "/my-repo" for GitHub Pages project sites
+    "base_url": "/lagacie",  # e.g. "/my-repo" for GitHub Pages project sites
 }
 
 

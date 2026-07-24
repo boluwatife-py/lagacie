@@ -11,7 +11,7 @@ engineering across every job site.{% endblock %} {% block head_extra %}
 <section class="page-header">
   <div class="container">
     <div class="breadcrumb">
-      <a href="/">Home</a> / Health, Safety &amp; Environment
+      <a href="{{ site.base_url }}/">Home</a> / Health, Safety &amp; Environment
     </div>
     <h1>Safety isn't a checklist. It's embedded in every job ticket.</h1>
     <p>
@@ -36,7 +36,10 @@ engineering across every job site.{% endblock %} {% block head_extra %}
         backed by rigorous safety protocols and proactive maintenance that
         maximize uptime while ensuring 100% regulatory compliance.
       </p>
-      <a href="/contact" class="btn btn-ghost-navy" style="margin-top: 10px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-ghost-navy"
+        style="margin-top: 10px"
         >Talk To Our HSE Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -196,7 +199,10 @@ engineering across every job site.{% endblock %} {% block head_extra %}
         These are the standards our clients and regulators can hold us to on
         every job, from first mobilization to final abandonment.
       </p>
-      <a href="/about" class="btn btn-flame" style="margin-top: 10px"
+      <a
+        href="{{ site.base_url }}/about"
+        class="btn btn-flame"
+        style="margin-top: 10px"
         >More About Legacie <span class="btn-arrow">→</span></a
       >
     </div>
@@ -279,10 +285,12 @@ engineering across every job site.{% endblock %} {% block head_extra %}
       </p>
     </div>
     <div class="cta-actions">
-      <a href="/contact" class="btn btn-flame"
+      <a href="{{ site.base_url }}/contact" class="btn btn-flame"
         >Request a Quote <span class="btn-arrow">→</span></a
       >
-      <a href="/services" class="btn btn-outline">Browse Services</a>
+      <a href="{{ site.base_url }}/services" class="btn btn-outline"
+        >Browse Services</a
+      >
     </div>
   </div>
 </section>

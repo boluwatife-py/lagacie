@@ -1,8 +1,8 @@
 {% extends "base.html" %} {% set active_page = 'contact' %} {% block title
 %}Thank You | Legacie Oilfield Services Limited{% endblock %} {% block
-meta_description %}Your enquiry has been received by Legacie Oilfield
-Services Limited. A member of our team will follow up shortly.{% endblock %}
-{% block head_extra %}
+meta_description %}Your enquiry has been received by Legacie Oilfield Services
+Limited. A member of our team will follow up shortly.{% endblock %} {% block
+head_extra %}
 <link rel="stylesheet" href="{{ site.base_url }}/static/css/thank-you.css" />
 {% endblock %} {% block content %}
 
@@ -10,12 +10,13 @@ Services Limited. A member of our team will follow up shortly.{% endblock %}
 <section class="page-header">
   <div class="container">
     <div class="breadcrumb">
-      <a href="/">Home</a> / <a href="/contact">Contact</a> / Thank You
+      <a href="{{ site.base_url }}/">Home</a> /
+      <a href="{{ site.base_url }}/contact">Contact</a> / Thank You
     </div>
     <h1>Message received.</h1>
     <p>
-      Thanks for reaching out — your enquiry is already on its way to the
-      right people on our team.
+      Thanks for reaching out — your enquiry is already on its way to the right
+      people on our team.
     </p>
   </div>
 </section>
@@ -41,9 +42,9 @@ Services Limited. A member of our team will follow up shortly.{% endblock %}
       <div class="eyebrow">Enquiry Confirmed</div>
       <h2>Thanks for getting in touch, we're on it.</h2>
       <p class="ty-lead">
-        Your request has been logged and routed to our team. In line with
-        our usual response time, expect to hear back from a Legacie
-        representative within 1 business day.
+        Your request has been logged and routed to our team. In line with our
+        usual response time, expect to hear back from a Legacie representative
+        within 1 business day.
       </p>
 
       <div class="ty-steps">
@@ -52,9 +53,9 @@ Services Limited. A member of our team will follow up shortly.{% endblock %}
           <div>
             <h4>We review your request</h4>
             <p>
-              Our team reads through the details of your enquiry and
-              matches it to the right service line — drilling, well
-              intervention, EPC, or offshore O&amp;M.
+              Our team reads through the details of your enquiry and matches it
+              to the right service line — drilling, well intervention, EPC, or
+              offshore O&amp;M.
             </p>
           </div>
         </div>
@@ -63,8 +64,8 @@ Services Limited. A member of our team will follow up shortly.{% endblock %}
           <div>
             <h4>A specialist reaches out</h4>
             <p>
-              Someone from the relevant technical team will call or email
-              you to confirm scope, location, and timelines.
+              Someone from the relevant technical team will call or email you to
+              confirm scope, location, and timelines.
             </p>
           </div>
         </div>
@@ -73,8 +74,8 @@ Services Limited. A member of our team will follow up shortly.{% endblock %}
           <div>
             <h4>We scope and propose</h4>
             <p>
-              Where needed, we'll follow up with a formal quote or
-              proposal tailored to your asset and operating requirements.
+              Where needed, we'll follow up with a formal quote or proposal
+              tailored to your asset and operating requirements.
             </p>
           </div>
         </div>
@@ -125,10 +126,12 @@ Services Limited. A member of our team will follow up shortly.{% endblock %}
       </div>
 
       <div class="ty-actions">
-        <a href="/" class="btn btn-flame">
+        <a href="{{ site.base_url }}/" class="btn btn-flame">
           Back to Home <span class="btn-arrow">→</span>
         </a>
-        <a href="/services" class="btn btn-ghost-navy"> Explore Our Services </a>
+        <a href="{{ site.base_url }}/services" class="btn btn-ghost-navy">
+          Explore Our Services
+        </a>
       </div>
     </div>
   </div>

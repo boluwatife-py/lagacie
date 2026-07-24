@@ -11,7 +11,9 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
 <!-- ============ PAGE HEADER ============ -->
 <section class="page-header">
   <div class="container">
-    <div class="breadcrumb"><a href="/">Home</a> / Services</div>
+    <div class="breadcrumb">
+      <a href="{{ site.base_url }}/">Home</a> / Services
+    </div>
     <h1>One integrated bench, every stage of the well and asset lifecycle.</h1>
     <p>
       From first intervention to full facility construction and offshore
@@ -106,7 +108,10 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
         <li>Cementing Services</li>
         <li>Well Completion Services</li>
       </ul>
-      <a href="/contact" class="btn btn-ghost-navy" style="margin-top: 18px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-ghost-navy"
+        style="margin-top: 18px"
         >Talk To Our Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -166,7 +171,10 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
           wellbore operations and diagnostics
         </li>
       </ul>
-      <a href="/contact" class="btn btn-ghost-navy" style="margin-top: 18px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-ghost-navy"
+        style="margin-top: 18px"
         >Talk To Our Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -219,7 +227,10 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
           restoration of wellhead hardware
         </li>
       </ul>
-      <a href="/contact" class="btn btn-ghost-navy" style="margin-top: 18px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-ghost-navy"
+        style="margin-top: 18px"
         >Talk To Our Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -277,9 +288,7 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
       </ul>
 
       <div class="spec-panel">
-        <h4>
-          P&amp;T Measurements, Downhole Memory Gauges (Quartz Sensor)
-        </h4>
+        <h4>P&amp;T Measurements, Downhole Memory Gauges (Quartz Sensor)</h4>
         <div class="spec-grid">
           <div class="spec-row">
             <span>Pressure Range</span><span>0–25,000 psi</span>
@@ -311,7 +320,10 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
         spectrum of services, covering conventional applications as well as
         highly deviated and long lateral wells.
       </p>
-      <a href="/contact" class="btn btn-ghost-navy" style="margin-top: 18px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-ghost-navy"
+        style="margin-top: 18px"
         >Talk To Our Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -369,7 +381,10 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
           systems, and control instrumentation
         </li>
       </ul>
-      <a href="/contact" class="btn btn-ghost-navy" style="margin-top: 18px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-ghost-navy"
+        style="margin-top: 18px"
         >Talk To Our Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -415,7 +430,10 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
           footprint and secure long-term asset performance
         </li>
       </ul>
-      <a href="/contact" class="btn btn-flame" style="margin-top: 18px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-flame"
+        style="margin-top: 18px"
         >Request a Quote <span class="btn-arrow">→</span></a
       >
     </div>
@@ -512,10 +530,12 @@ Nigeria's upstream and midstream sector.{% endblock %} {% block head_extra %}
       </p>
     </div>
     <div class="cta-actions">
-      <a href="/contact" class="btn btn-flame"
+      <a href="{{ site.base_url }}/contact" class="btn btn-flame"
         >Request a Quote <span class="btn-arrow">→</span></a
       >
-      <a href="/about" class="btn btn-outline">About Legacie</a>
+      <a href="{{ site.base_url }}/about" class="btn btn-outline"
+        >About Legacie</a
+      >
     </div>
   </div>
 </section>

@@ -10,7 +10,9 @@ head_extra %}
 <!-- ============ PAGE HEADER ============ -->
 <section class="page-header">
   <div class="container">
-    <div class="breadcrumb"><a href="/">Home</a> / Contact</div>
+    <div class="breadcrumb">
+      <a href="{{ site.base_url }}/">Home</a> / Contact
+    </div>
     <h1>Let's put an integrated field-services team to work.</h1>
     <p>
       Tell us about your intervention, drilling, EPC, or offshore O&amp;M
@@ -87,9 +89,7 @@ head_extra %}
               stroke-linecap="round"
               stroke-linejoin="round"
             >
-              <path
-                d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"
-              />
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
               <circle cx="12" cy="10" r="3" />
             </svg>
           </div>
@@ -152,8 +152,16 @@ head_extra %}
         method="post"
         class="contact-form"
       >
-        <input type="hidden" name="_subject" value="New enquiry — Legacie Oilfield Services website" />
-        <input type="hidden" name="_next" value="{{ site.base_url }}/thank-you" />
+        <input
+          type="hidden"
+          name="_subject"
+          value="New enquiry — Legacie Oilfield Services website"
+        />
+        <input
+          type="hidden"
+          name="_next"
+          value="{{ site.base_url }}/thank-you"
+        />
 
         <!-- honeypot: bots tend to fill every field, humans never see this one -->
         <div class="form-field hp" aria-hidden="true">
@@ -170,15 +178,32 @@ head_extra %}
         <div class="form-grid">
           <div class="form-field">
             <label for="name">Full Name <span class="req">*</span></label>
-            <input type="text" id="name" name="name" required autocomplete="name" />
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              autocomplete="name"
+            />
           </div>
           <div class="form-field">
             <label for="company">Company</label>
-            <input type="text" id="company" name="company" autocomplete="organization" />
+            <input
+              type="text"
+              id="company"
+              name="company"
+              autocomplete="organization"
+            />
           </div>
           <div class="form-field">
             <label for="email">Email <span class="req">*</span></label>
-            <input type="email" id="email" name="email" required autocomplete="email" />
+            <input
+              type="email"
+              id="email"
+              name="email"
+              required
+              autocomplete="email"
+            />
           </div>
           <div class="form-field">
             <label for="phone">Phone</label>
@@ -189,7 +214,9 @@ head_extra %}
             <select id="service" name="service">
               <option value="">Select a service&hellip;</option>
               <option>Drilling &amp; Production Services</option>
-              <option>Well Intervention: Coil Tubing, E-Coil &amp; Wireline</option>
+              <option>
+                Well Intervention: Coil Tubing, E-Coil &amp; Wireline
+              </option>
               <option>Surface Well Testing &amp; Wellhead Maintenance</option>
               <option>Well Completions, Slickline &amp; Cementing</option>
               <option>EPC Services</option>
@@ -209,8 +236,8 @@ head_extra %}
         </div>
 
         <p class="form-consent">
-          By submitting this form you agree to be contacted by Legacie
-          Oilfield Services Limited regarding your enquiry.
+          By submitting this form you agree to be contacted by Legacie Oilfield
+          Services Limited regarding your enquiry.
         </p>
 
         <button type="submit" class="btn btn-flame">

@@ -10,7 +10,9 @@ midstream sector.{% endblock %} {% block head_extra %}
 <!-- ============ PAGE HEADER ============ -->
 <section class="page-header">
   <div class="container">
-    <div class="breadcrumb"><a href="/">Home</a> / About Us</div>
+    <div class="breadcrumb">
+      <a href="{{ site.base_url }}/">Home</a> / About Us
+    </div>
     <h1>
       An independently owned oilfield services partner, built for the field.
     </h1>
@@ -56,7 +58,10 @@ midstream sector.{% endblock %} {% block head_extra %}
         their assets, from first intervention through to full facility
         construction and offshore O&amp;M.
       </p>
-      <a href="/services" class="btn btn-ghost-navy" style="margin-top: 10px"
+      <a
+        href="{{ site.base_url }}/services"
+        class="btn btn-ghost-navy"
+        style="margin-top: 10px"
         >See the Full Capability Set <span class="btn-arrow">→</span></a
       >
     </div>
@@ -205,7 +210,10 @@ midstream sector.{% endblock %} {% block head_extra %}
         protect wellbore integrity while keeping project economics under
         control.
       </p>
-      <a href="/contact" class="btn btn-flame" style="margin-top: 10px"
+      <a
+        href="{{ site.base_url }}/contact"
+        class="btn btn-flame"
+        style="margin-top: 10px"
         >Talk To Our Team <span class="btn-arrow">→</span></a
       >
     </div>
@@ -265,10 +273,12 @@ midstream sector.{% endblock %} {% block head_extra %}
       </p>
     </div>
     <div class="cta-actions">
-      <a href="/contact" class="btn btn-flame"
+      <a href="{{ site.base_url }}/contact" class="btn btn-flame"
         >Request a Quote <span class="btn-arrow">→</span></a
       >
-      <a href="/services" class="btn btn-outline">Browse Services</a>
+      <a href="{{ site.base_url }}/services" class="btn btn-outline"
+        >Browse Services</a
+      >
     </div>
   </div>
 </section>
