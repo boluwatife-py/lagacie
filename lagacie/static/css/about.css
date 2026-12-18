@@ -1,0 +1,292 @@
+/* ==========================================================================
+   ABOUT PAGE — page-specific components
+   Loaded only on /about via {% block extra_head %}
+   ========================================================================== */
+
+/* ---------- AT A GLANCE STRIP ---------- */
+.glance-strip {
+  background: var(--navy-950);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.glance-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.glance-item {
+  padding: 30px 28px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+.glance-item:last-child {
+  border-right: none;
+}
+.glance-num {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  color: var(--flame-400);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  margin-bottom: 6px;
+}
+.glance-lbl {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--steel-300);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+/* ---------- STORY PANEL ---------- */
+.story-panel {
+  background: var(--white);
+}
+.story-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 60px;
+  align-items: start;
+}
+.story-grid p {
+  color: var(--ink-soft);
+  margin-bottom: 18px;
+}
+.story-grid p:last-of-type {
+  margin-bottom: 0;
+}
+.story-aside {
+  background: var(--paper);
+  border-left: 3px solid var(--flame-500);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 32px 34px;
+  position: sticky;
+  top: 110px;
+}
+.story-aside .eyebrow {
+  margin-bottom: 10px;
+}
+.story-aside blockquote {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--navy-900);
+  margin: 0 0 16px;
+}
+.story-aside cite {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-style: normal;
+  color: var(--ink-soft);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- MISSION / VISION SPLIT BANNER ---------- */
+.mv-banner {
+  background: var(--navy-900);
+  position: relative;
+  overflow: hidden;
+}
+.mv-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 55%,
+    rgba(242, 121, 15, 0.08) 100%
+  );
+  pointer-events: none;
+}
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 56px;
+  position: relative;
+}
+.mv-divider {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.16) 20%,
+    rgba(255, 255, 255, 0.16) 80%,
+    transparent
+  );
+}
+.mv-block .mv-tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--flame-400);
+  margin-bottom: 14px;
+}
+.mv-block h3 {
+  color: #fff;
+  font-size: 1.7rem;
+  margin-bottom: 16px;
+}
+.mv-block p {
+  color: #c3cbdc;
+  font-size: 1.02rem;
+  line-height: 1.7;
+}
+
+/* ---------- STAND FOR (core values as numbered rows) ---------- */
+.stand-list {
+  border-top: 1px solid var(--steel-200);
+}
+.stand-row {
+  display: grid;
+  grid-template-columns: 90px 220px 1fr;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--steel-200);
+  transition: padding-left 0.25s ease;
+}
+.stand-row:hover {
+  padding-left: 10px;
+}
+.stand-index {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  color: var(--steel-300);
+}
+.stand-row:hover .stand-index {
+  color: var(--flame-500);
+}
+.stand-name {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--navy-900);
+}
+.stand-desc {
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+}
+
+/* ---------- ENGINEERING & ESG COMMITMENT ---------- */
+.commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.commitment-card {
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: var(--radius);
+  padding: 28px 26px;
+  box-shadow: var(--shadow-sm);
+}
+.commitment-card .ctag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--flame-600);
+  margin-bottom: 10px;
+}
+.commitment-card h4 {
+  font-size: 1.05rem;
+  color: var(--navy-900);
+  margin-bottom: 10px;
+}
+.commitment-card p {
+  font-size: 0.94rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- APPROACH CHECKLIST ---------- */
+.approach-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 60px;
+  align-items: center;
+}
+.approach-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.approach-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  padding: 18px 20px;
+  background: var(--paper);
+  border-radius: var(--radius);
+}
+.approach-row .check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--navy-900);
+  color: var(--flame-400);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.approach-row div p {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+.approach-row div strong {
+  display: block;
+  color: var(--navy-900);
+  font-size: 1rem;
+  margin-bottom: 3px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .glance-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .glance-item:nth-child(2) {
+    border-right: none;
+  }
+  .glance-item {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  .story-grid {
+    grid-template-columns: 1fr;
+  }
+  .story-aside {
+    position: static;
+  }
+  .mv-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .mv-divider {
+    display: none;
+  }
+  .commitment-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .approach-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .glance-grid {
+    grid-template-columns: 1fr;
+  }
+  .glance-item {
+    border-right: none;
+  }
+  .stand-row {
+    grid-template-columns: 50px 1fr;
+    row-gap: 6px;
+  }
+  .stand-desc {
+    grid-column: 2 / 3;
+  }
+  .commitment-grid {
+    grid-template-columns: 1fr;
+  }
+}

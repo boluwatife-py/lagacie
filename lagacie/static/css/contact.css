@@ -1,0 +1,238 @@
+/* ==========================================================================
+   CONTACT PAGE — page-specific components
+   Loaded only on /contact via {% block head_extra %}
+   ========================================================================== */
+
+/* ---------- LAYOUT ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 40px;
+  align-items: start;
+}
+
+/* Info column locks in place while the (taller) form column scrolls past
+   it, then scrolls away normally once its own content runs out.
+   Adjust `top` to clear a fixed/sticky site header if you have one. */
+
+
+/* ---------- CONTACT INFO CARDS ---------- */
+.contact-info-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.contact-info-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow-sm);
+}
+.contact-info-card .cic-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--flame-600);
+}
+.contact-info-card .cic-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.contact-info-card h4 {
+  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 2px;
+}
+.contact-info-card p,
+.contact-info-card a {
+  font-size: 0.92rem;
+  color: var(--navy-900);
+  font-weight: 600;
+  margin: 0;
+}
+.contact-info-card a:hover {
+  color: var(--flame-600);
+}
+
+/* ---------- HOURS PANEL ---------- */
+.contact-hours {
+  background: var(--navy-900);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.contact-hours h4 {
+  color: #fff;
+  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.contact-hours .row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+  padding: 6px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  color: #c3cbdc;
+}
+.contact-hours .row:last-child {
+  border-bottom: none;
+}
+.contact-hours .row span:last-child {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ---------- FORM CARD ---------- */
+.contact-form-card {
+  background: var(--white);
+  border: 1px solid var(--steel-200);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius);
+  padding: clamp(20px, 3vw, 30px);
+  position: sticky;
+  top: 100px;
+}
+.contact-form-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 4px;
+}
+.contact-form-card > p {
+  font-size: 0.92rem;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+.form-field.full {
+  grid-column: 1 / -1;
+}
+.form-field label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.form-field label .req {
+  color: var(--flame-600);
+}
+.form-field input,
+.form-field select,
+.form-field textarea {
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--steel-200);
+  border-radius: var(--radius-sm);
+  padding: 13px 15px;
+  width: 100%;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.form-field textarea {
+  resize: vertical;
+  min-height: 130px;
+}
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  outline: none;
+  border-color: var(--flame-500);
+  background: var(--white);
+}
+.form-field select {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%234a5468' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  padding-right: 40px;
+}
+
+/* honeypot field — visually hidden, kept in the tab/DOM flow off-screen */
+.form-field.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  margin: 0;
+}
+
+.form-consent {
+  font-size: 12.5px;
+  color: var(--ink-soft);
+  margin-top: -6px;
+  margin-bottom: 22px;
+}
+.form-consent a {
+  color: var(--flame-600);
+}
+
+.contact-form-card .btn {
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- MAP / LOCATION STRIP ---------- */
+.contact-map {
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--steel-200);
+  margin-top: 24px;
+}
+.contact-map iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 1080px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .contact-info-col {
+    position: static;
+    top: auto;
+  }
+}
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+  .form-field {
+    margin-bottom: 16px;
+  }
+  .contact-form-card {
+    padding: 26px 20px;
+  }
+}
