@@ -1,0 +1,31 @@
+{% set org_id = root_url ~ '/#organization' %}
+{% set names = {'about': 'About Us', 'services': 'Services', 'hse': 'Health, Safety & Environment', 'contact': 'Contact'} %}
+{% set graph = [
+  {
+    '@type': ['Organization', 'LocalBusiness'],
+    '@id': org_id,
+    'name': site.name,
+    'url': root_url ~ '/',
+    'logo': root_url ~ '/static/img/logo-crop.jpg',
+    'image': root_url ~ '/static/img/og-image.jpg',
+    'email': 'info@legacieosl.com',
+    'telephone': ['+2347065832369', '+2347060476926'],
+    'address': {'@type': 'PostalAddress', 'streetAddress': 'Plot 8 Masters Avenue, Rukpokwu', 'addressRegion': 'Rivers State', 'addressCountry': 'NG'},
+    'areaServed': {'@type': 'Country', 'name': 'Nigeria'},
+    'openingHoursSpecification': {'@type': 'OpeningHoursSpecification', 'dayOfWeek': ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], 'opens': '08:00', 'closes': '17:00'},
+    'knowsAbout': ['Drilling support', 'Well intervention', 'Well testing', 'Completions', 'EPC', 'Offshore operations and maintenance']
+  },
+  {'@type': 'WebSite', '@id': root_url ~ '/#website', 'url': root_url ~ '/', 'name': site.name, 'publisher': {'@id': org_id}}
+] %}
+{% if slug in names %}
+{% set graph = graph + [{'@type': 'BreadcrumbList', 'itemListElement': [
+  {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': root_url ~ '/'},
+  {'@type': 'ListItem', 'position': 2, 'name': names[slug], 'item': page_url}
+]}] %}
+{% endif %}
+{% if slug == 'services' %}
+{% for service in ['Drilling and production support', 'Well intervention (coil tubing and wireline)', 'Well testing and wellhead maintenance', 'Completions, slickline and cementing', 'Engineering, procurement and construction (EPC)', 'Offshore operations and maintenance'] %}
+{% set graph = graph + [{'@type': 'Service', 'name': service, 'provider': {'@id': org_id}, 'areaServed': 'Nigeria'}] %}
+{% endfor %}
+{% endif %}
+<script type="application/ld+json">{{ {'@context': 'https://schema.org', '@graph': graph} | tojson }}</script>

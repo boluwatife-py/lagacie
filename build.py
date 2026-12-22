@@ -26,6 +26,7 @@ Usage:
   python build.py --watch      build, then rebuild automatically on file changes
 """
 
+import os
 import shutil
 import sys
 import time
@@ -43,10 +44,45 @@ DIST_DIR = ROOT / "dist"
 
 
 # Anything you want available in every template as `{{ site.xxx }}`
+# Set this to your custom domain once it is connected, e.g. "www.legacieosl.com".
+# Leave empty while the site is served from <user>.github.io/lagacie.
+DOMAIN = ""
+
 SITE = {
-    "name": "My Site",
-    "base_url": "/lagacie",  # e.g. "/my-repo" for GitHub Pages project sites
+    "name": "Legacie Oilfield Services Limited",
+    # Empty on a custom domain, "/lagacie" on GitHub Pages.
+    "base_url": "" if DOMAIN else "/lagacie",
+    # Origin used for canonical, Open Graph and sitemap URLs.
+    "url": f"https://{DOMAIN}" if DOMAIN else
+           f"https://{os.environ.get('GITHUB_REPOSITORY_OWNER', 'localhost')}.github.io",
 }
+
+# Pages kept out of the sitemap.
+NOINDEX_PAGES = {"404.html", "500.html", "thank-you.html"}
+
+
+def write_seo_files(pages):
+    root = SITE["url"] + SITE["base_url"]
+    urls = []
+
+    for page in pages:
+        name = page.relative_to(PAGES_DIR).as_posix()
+        if name in NOINDEX_PAGES:
+            continue
+        slug = name.removesuffix(".html").removesuffix("index").rstrip("/")
+        urls.append(f"{root}/{slug}/" if slug else f"{root}/")
+
+    entries = "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls)
+    (DIST_DIR / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{entries}</urlset>\n",
+        encoding="utf-8",
+    )
+    (DIST_DIR / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\n\nSitemap: {root}/sitemap.xml\n",
+        encoding="utf-8",
+    )
 
 
 # Pages that should be output directly as .html files
@@ -164,6 +200,8 @@ def build():
         )
 
         print("  public/  ->  dist/public/")
+
+    write_seo_files(pages)
 
     print(f"\nDone. Output in {DIST_DIR}/")
 

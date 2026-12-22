@@ -3,9 +3,41 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{% block title %}{{ site.name }} | Integrated Oilfield &amp; EPC Solutions{% endblock %}</title>
-    <meta name="description"
-          content="{% block meta_description %}Legacie Oilfield Services Limited delivers integrated drilling, well intervention, EPC, and offshore operations &amp; maintenance solutions across Nigeria's upstream and midstream oil and gas sector.{% endblock %}" />
+    {% set slug = current_page[:-5] %}
+    {% set path = '/' if slug == 'index' else '/' ~ slug ~ '/' %}
+    {% set page_url = site.url ~ site.base_url ~ path %}
+    {% set root_url = site.url ~ site.base_url %}
+    {% set page_title %}{% block title %}{{ site.name }}{% endblock %}{% endset %}
+    {% set page_desc %}{% block meta_description %}{% endblock %}{% endset %}
+    <title>{{ page_title }}</title>
+    <meta name="description" content="{{ page_desc }}" />
+    <meta name="robots" content="{% block robots %}index, follow, max-image-preview:large, max-snippet:-1{% endblock %}" />
+    <meta name="keywords" content="oilfield services Nigeria, oil and gas company Rivers State, well intervention, coil tubing, wireline, slickline, well testing, wellhead maintenance, EPC, offshore operations and maintenance, FPSO, Port Harcourt" />
+    <meta name="author" content="{{ site.name }}" />
+    <meta name="geo.region" content="NG-RI" />
+    <meta name="geo.placename" content="Rukpokwu, Rivers State" />
+    <meta name="theme-color" content="#06102a" />
+    {% if slug not in ['404', '500'] %}
+    <link rel="canonical" href="{{ page_url }}" />
+    <meta property="og:url" content="{{ page_url }}" />
+    {% endif %}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="{{ site.name }}" />
+    <meta property="og:locale" content="en_NG" />
+    <meta property="og:title" content="{{ page_title }}" />
+    <meta property="og:description" content="{{ page_desc }}" />
+    <meta property="og:image" content="{{ root_url }}/static/img/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{{ site.name }}: oilfield and EPC services in Nigeria" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{ page_title }}" />
+    <meta name="twitter:description" content="{{ page_desc }}" />
+    <meta name="twitter:image" content="{{ root_url }}/static/img/og-image.jpg" />
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ site.base_url }}/static/img/favicon-48.png" />
+    <link rel="apple-touch-icon" href="{{ site.base_url }}/static/img/apple-touch-icon.png" />
+    {% include "partials/schema.html" %}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="stylesheet" href="{{ site.base_url }}/static/css/style.css" />
     <link rel="stylesheet"
